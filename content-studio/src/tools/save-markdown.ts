@@ -30,3 +30,22 @@ export const saveMarkdown = tool(
         }),
     }
 );
+
+
+import { readFile } from "node:fs/promises";
+
+export const readMarkdown = tool(
+    async ({ filename }) => {
+        const filePath = path.join(OUTPUT_DIR, filename);
+        return await readFile(filePath, "utf-8");
+    },
+    {
+        name: "read_markdown",
+        description:
+            "Read a markdown file from the output folder. " +
+            "Use this to load work produced by previous steps.",
+        schema: z.object({
+            filename: z.string().describe("File name to read, e.g. 'research.md'"),
+        }),
+    }
+);
