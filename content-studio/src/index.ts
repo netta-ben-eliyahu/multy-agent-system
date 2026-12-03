@@ -1,17 +1,16 @@
-
-
 import { HumanMessage } from "@langchain/core/messages";
-import { researchAgent } from "./agents/research-agent.js";
+import { supervisor } from "./agents/supervisor.js";
 
 const topic = process.argv[2] ?? "The rise of edge computing";
 
-console.log(`🔎 Researching: ${topic}\n`);
+console.log(`📰 Content studio starting on: ${topic}\n`);
 
-const result = await researchAgent.invoke({
-    messages: [new HumanMessage(`Research this topic: ${topic}`)],
+const result = await supervisor.invoke({
+    messages: [new HumanMessage(`Create a content package about: ${topic}`)],
 });
 
-console.log(result.messages.at(-1)?.content);
+console.log(`\n${result.messages.at(-1)?.content}`);
+
 
 
 // // Debugging view: watch the agent think → act → observe
