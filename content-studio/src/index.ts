@@ -1,21 +1,19 @@
 import { HumanMessage } from "@langchain/core/messages";
 import { supervisor } from "./agents/supervisor.js";
 
-const topic = process.argv[2] ?? "The rise of edge computing";
+const topic = process.argv[2];
+if (!topic) {
+    console.error('Usage: npm start -- "your topic here"');
+    process.exit(1);
+}
 
-console.log(`📰 Content studio starting on: ${topic}\n`);
+console.log(`📰 Content Studio\n   Topic: ${topic}\n`);
+console.time("Total time");
 
-const result = await supervisor.invoke({
-    messages: [new HumanMessage(`Create a content package about: ${topic}`)],
-});
+const result = await supervisor.invoke(
+    { messages: [new HumanMessage(`Create a content package about: ${topic}`)] },
+    { recursionLimit: 50 } // 5 sub-agent calls + reasoning turns need headroom
+);
 
+console.timeEnd("Total time");
 console.log(`\n${result.messages.at(-1)?.content}`);
-
-
-
-// // Debugging view: watch the agent think → act → observe
-// for (const message of result.messages) {
-//     const type = message.getType();
-//     const preview = String(message.content).slice(0, 120);
-//     console.log(`[${type}] ${preview}\n`);
-// }
